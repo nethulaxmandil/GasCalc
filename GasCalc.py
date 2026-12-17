@@ -1,8 +1,8 @@
 # Tittle
 print("=" * 48)
-print(" " * 14, "PV = nRT Calculator", " " * 14)
+print("GasCalc | PV = nRT Calculator".center(48))
 print("=" * 48)
-print("\nNOTE: Use correct units or calculations break!")
+print("\nNOTE: Input values using the exact units below")
 print("P: x * 10^5 Pa | V: dm^3 | n: mol | T: K")
 looped = "freash"
 
@@ -10,7 +10,7 @@ looped = "freash"
 def get_choice():
     while True:
         choice = input("Enter ur choice: ").strip().lower()
-        if choice in ["p", "v", "n", "t", "exit"]:
+        if choice in ["p", "v", "n", "t", "q"]:
             print()
             print("-" * 48)
             return choice
@@ -37,7 +37,6 @@ def findP():
     print("-" * 48)
     print(f"Result: P = {P} x 10^5 Pa")
     print("-" * 48)
-    return
 
 def findV():
     print("Calculating the Volume")
@@ -53,7 +52,6 @@ def findV():
     print("-" * 48)
     print(f"Result: V = {V} dm^3")
     print("-" * 48)
-    return
 
 def findn():
     print("Calculating the Number of Moles")
@@ -69,7 +67,6 @@ def findn():
     print("-" * 48)
     print(f"Result: n = {n} mol")
     print("-" * 48)
-    return
 
 def findT():
     print("Calculating the Temperature")
@@ -85,7 +82,6 @@ def findT():
     print("-" * 48)
     print(f"Result: T = {T} K")
     print("-" * 48)
-    return
 
 def get_inputs(choice):
     P, V, n, T = None, None, None, None
@@ -101,11 +97,10 @@ def get_inputs(choice):
 
 while True:
     if looped == "freash":
-        print("\nWhat do you want to find?")
-        print("Options: P | V | n | T (or type 'exit' to quit)\n")
+        print("\nWhat would you like to solve?")
     else:
-        print("\nWould you like to do another calculation?")
-        print("Options: P | V | n | T (or type 'exit' to quit)\n")
+        print("\nWould you like to run another calculation?")
+    print("Options: P | V | n | T (or type 'Q' to quit)\n")
     looped = "notfreash"
     choice = get_choice()
     match choice:
