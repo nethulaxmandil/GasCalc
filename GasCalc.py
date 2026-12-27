@@ -1,46 +1,72 @@
-# Tittle
-print("=" * 48)
-print("GasCalc | PV = nRT Calculator".center(48))
-print("=" * 48)
-print("\nNOTE: Input values using the exact units below")
-print("P: x * 10^5 Pa | V: dm^3 | n: mol | T: K")
-looped = "freash"
+from rich.console import Console, Group
+from rich.panel import Panel
+from rich.align import Align
+from rich import box
+
+console = Console(highlight=False)
+
+
+# Header panel
+header_panel = Panel(
+        Group (
+            Align.center(
+            "[bold green]GASCALC[/bold green]"
+            ),
+            "\n[italic]NOTE: Input values using the exact units below[/italic]",
+            "[italic]P: x * 10^5 Pa | V: dm^3 | n: mol | T: K[/italic]\n",
+            "[white]What would you like to solve?[/white]",
+            "[white]Options: P | V | n | T (or type 'Q' to quit)[/white]",
+
+        ),
+        box=box.ROUNDED,
+        border_style="bright_black",
+        width=50,
+)
+
+# Another calculation panel
+another_calculation_panel = Panel(
+        Group (
+            
+            "[white]Would you like to run another calculation?[/white]",
+            "[white]Options: P | V | n | T (or type 'Q' to quit)[/white]",
+        ),
+        box=box.ROUNDED,
+        border_style="bright_black",
+        width=50,
+)
+
 
 # Getting the users choice
 def get_choice():
+    print()
     while True:
-        choice = input("Enter ur choice: ").strip().lower()
+        choice = console.input("[bold blue]> [/bold blue]").strip().lower()
         if choice in ["p", "v", "n", "t", "q"]:
-            print()
-            print("-" * 48)
             return choice
-        print("Invalid input, try again.")
+        console.print("[red]Invalid input, try again.[/red]")
 
 # Checking for ValueErrors
 def get_float(prompt):
     while True:
         try:
-            return float(input(prompt))
+            return float(console.input(prompt))
         except ValueError:
-            print("Invalid input, try again.")
+            console.print("[red]Invalid input, try again.[/red]")
 
 def findP():
-    print("Calculating the Pressure")
-    print("-" * 48)
+    console.print("\n[bold yellow]Calculating the Pressure[/bold yellow]\n")
+
     _, V, n, T = get_inputs("p")
 
     i = n * 0.08314 * T
 
     P = round(i / V, 3)
 
-    print()
-    print("-" * 48)
-    print(f"Result: P = {P} x 10^5 Pa")
-    print("-" * 48)
+    return f"[white]Result: P =[/white] [bold green]{P} x 10^5 Pa[/bold green]\n"
 
 def findV():
-    print("Calculating the Volume")
-    print("-" * 48)
+    console.print("\n[bold yellow]Calculating the Volume[/bold yellow]\n")
+
     P, _, n, T = get_inputs("v")
 
     i = n * 8.314 * T
@@ -48,14 +74,11 @@ def findV():
 
     V = round(i / j, 3)
 
-    print()
-    print("-" * 48)
-    print(f"Result: V = {V} dm^3")
-    print("-" * 48)
+    return f"[white]Result: V =[/white] [bold green]{V} dm^3[/bold green]\n"
 
 def findn():
-    print("Calculating the Number of Moles")
-    print("-" * 48)
+    console.print("\n[bold yellow]Calculating the Number of Moles[/bold yellow]\n")
+
     P, V, _, T = get_inputs("n")
 
     i = P * V * 100
@@ -63,14 +86,11 @@ def findn():
 
     n = round(i / j, 3)
 
-    print()
-    print("-" * 48)
-    print(f"Result: n = {n} mol")
-    print("-" * 48)
+    return f"[white]Result: n =[/white] [bold green]{n} mol[/bold green]\n"
 
 def findT():
-    print("Calculating the Temperature")
-    print("-" * 48)
+    console.print("\n[bold yellow]Calculating the Temperature[/bold yellow]\n")
+
     P, V, n, _ = get_inputs("t")
 
     i = P * V * 100
@@ -78,41 +98,51 @@ def findT():
 
     T = round(i / j, 3)
 
-    print()
-    print("-" * 48)
-    print(f"Result: T = {T} K")
-    print("-" * 48)
+    return f"[white]Result: T =[/white] [bold green]{T} K[/bold green]\n"
+
 
 def get_inputs(choice):
     P, V, n, T = None, None, None, None
     if choice != "p":
-        P = get_float("Enter Pressure (x 10^5 Pa)  : ")
+        P = get_float("[white]Enter Pressure (x 10^5 Pa)  : [/white]")
     if choice != "v":
-        V = get_float("Enter Volume (dm^3)         : ")
+        V = get_float("[white]Enter Volume (dm^3)         : [/white]")
     if choice != "n":
-        n = get_float("Enter Moles (mol)           : ")
+        n = get_float("[white]Enter Moles (mol)           : [/white]")
     if choice != "t":
-        T = get_float("Enter Temperature (K)       : ")
+        T = get_float("[white]Enter Temperature (K)       : [/white]")
     return P, V, n, T
 
-while True:
-    if looped == "freash":
-        print("\nWhat would you like to solve?")
-    else:
-        print("\nWould you like to run another calculation?")
-    print("Options: P | V | n | T (or type 'Q' to quit)\n")
-    looped = "notfreash"
-    choice = get_choice()
-    match choice:
-        case "p":
-            findP()
-        case "v":
-            findV()
-        case "n":
-            findn()
-        case "t":
-            findT()
-        case _:
-            print("Goodbye! Good luck with your studies!")
-            print("-" * 48)
-            break
+
+def main():
+    looped = "freash"
+    while True:
+        if looped == "freash":
+            console.clear()
+            console.print(header_panel)
+        else:
+            console.print(result)
+            console.print(another_calculation_panel)
+
+        choice = get_choice()
+
+        if choice != "q" and looped == "notfreash":
+            console.clear()
+
+        looped = "notfreash"
+
+        match choice:
+            case "p":
+                result = findP()
+            case "v":
+                result = findV()
+            case "n":
+                result = findn()
+            case "t":
+                result = findT()
+            case _:
+                console.print("\n[bold yellow]Goodbye! Good luck with your studies![/bold yellow]")
+                break
+
+if __name__ == "__main__":
+    main()
