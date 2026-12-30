@@ -13,10 +13,22 @@ GasCalc is a quick and easy ideal gas calculator for students. Pick the unknown 
 - Run several calculations in one session
 - Asks again if you enter an invalid option or a non-number
 
+## Download & Installation
 
-## Requirements
+### Option 1: Standalone Executable (Windows)
+No Python required just download and run:
+1. Go to the [Releases](https://github.com/nethulaxmandil/GasCalc/releases) page.
+2. Download `GasCalc.exe` from the latest release.
+3. Double-click to run.
 
-- The `rich` library
+### Option 2: Run from Source
+Requires Python 3.x:
+```bash
+git clone https://github.com/nethulaxmandil/GasCalc.git
+cd GasCalc
+pip install -r requirements.txt
+python GasCalc.py
+```
 
 ## Usage
 
