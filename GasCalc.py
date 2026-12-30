@@ -1,3 +1,5 @@
+import os
+import subprocess
 from rich.console import Console, Group
 from rich.panel import Panel
 from rich.align import Align
@@ -5,6 +7,11 @@ from rich import box
 
 console = Console(highlight=False)
 
+def clear_screen():
+    if os.name == "nt":
+        subprocess.run("cls", shell=True)
+    else:
+        subprocess.run("clear", shell=True)
 
 # Header panel
 header_panel = Panel(
@@ -118,7 +125,7 @@ def main():
     looped = "freash"
     while True:
         if looped == "freash":
-            console.clear()
+            clear_screen()
             console.print(header_panel)
         else:
             console.print(result)
@@ -127,7 +134,7 @@ def main():
         choice = get_choice()
 
         if choice != "q" and looped == "notfreash":
-            console.clear()
+            clear_screen()
 
         looped = "notfreash"
 
