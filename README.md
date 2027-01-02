@@ -4,7 +4,7 @@ GasCalc is a quick and easy ideal gas calculator for students. Pick the unknown 
 
 ## Screenshot
 
-![GasCalc home screen](images/preview_v1.png)
+![GasCalc home screen](assets/preview_v1.png)
 
 ## Features
  
