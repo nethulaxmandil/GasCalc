@@ -47,21 +47,25 @@ another_calculation_panel = Panel(
 def get_choice():
     print()
     while True:
-        choice = console.input("[bold blue]> [/bold blue]").strip().lower()
+        choice = console.input("[bold blue] > [/bold blue]").strip().lower()
         if choice in ["p", "v", "n", "t", "q"]:
             return choice
-        console.print("[red]Invalid input, try again.[/red]")
+        console.print("[red] Invalid input, try again.[/red]")
 
 # Checking for ValueErrors
 def get_float(prompt):
     while True:
         try:
-            return float(console.input(prompt))
-        except ValueError:
-            console.print("[red]Invalid input, try again.[/red]")
+            input_float = float(console.input(prompt))
+            if input_float > 0:
+                return input_float
+            else:
+                console.print("[red] Invalid input, value must be greater than zero.[/red]")
+        except:
+            console.print("[red] Invalid input, try again.[/red]")
 
 def findP():
-    console.print("\n[bold yellow]Calculating the Pressure[/bold yellow]\n")
+    console.print("\n[bold yellow] Calculating the Pressure[/bold yellow]\n")
 
     _, V, n, T = get_inputs("p")
 
@@ -69,10 +73,10 @@ def findP():
 
     P = round(i / V, 3)
 
-    return f"[white]Result: P =[/white] [bold green]{P} x 10^5 Pa[/bold green]\n"
+    return f"[white] Result: P =[/white] [bold green]{P} x 10^5 Pa[/bold green]\n"
 
 def findV():
-    console.print("\n[bold yellow]Calculating the Volume[/bold yellow]\n")
+    console.print("\n[bold yellow] Calculating the Volume[/bold yellow]\n")
 
     P, _, n, T = get_inputs("v")
 
@@ -81,10 +85,10 @@ def findV():
 
     V = round(i / j, 3)
 
-    return f"[white]Result: V =[/white] [bold green]{V} dm^3[/bold green]\n"
+    return f"[white] Result: V =[/white] [bold green]{V} dm^3[/bold green]\n"
 
 def findn():
-    console.print("\n[bold yellow]Calculating the Number of Moles[/bold yellow]\n")
+    console.print("\n[bold yellow] Calculating the Number of Moles[/bold yellow]\n")
 
     P, V, _, T = get_inputs("n")
 
@@ -93,10 +97,10 @@ def findn():
 
     n = round(i / j, 3)
 
-    return f"[white]Result: n =[/white] [bold green]{n} mol[/bold green]\n"
+    return f"[white] Result: n =[/white] [bold green]{n} mol[/bold green]\n"
 
 def findT():
-    console.print("\n[bold yellow]Calculating the Temperature[/bold yellow]\n")
+    console.print("\n[bold yellow] Calculating the Temperature[/bold yellow]\n")
 
     P, V, n, _ = get_inputs("t")
 
@@ -105,19 +109,19 @@ def findT():
 
     T = round(i / j, 3)
 
-    return f"[white]Result: T =[/white] [bold green]{T} K[/bold green]\n"
+    return f"[white] Result: T =[/white] [bold green]{T} K[/bold green]\n"
 
 
 def get_inputs(choice):
     P, V, n, T = None, None, None, None
     if choice != "p":
-        P = get_float("[white]Enter Pressure (x 10^5 Pa)  : [/white]")
+        P = get_float("[white] Enter Pressure (x 10^5 Pa)  : [/white]")
     if choice != "v":
-        V = get_float("[white]Enter Volume (dm^3)         : [/white]")
+        V = get_float("[white] Enter Volume (dm^3)         : [/white]")
     if choice != "n":
-        n = get_float("[white]Enter Moles (mol)           : [/white]")
+        n = get_float("[white] Enter Moles (mol)           : [/white]")
     if choice != "t":
-        T = get_float("[white]Enter Temperature (K)       : [/white]")
+        T = get_float("[white] Enter Temperature (K)       : [/white]")
     return P, V, n, T
 
 
@@ -148,7 +152,7 @@ def main():
             case "t":
                 result = findT()
             case _:
-                console.print("\n[bold yellow]Goodbye! Good luck with your studies![/bold yellow]")
+                console.print("\n[bold yellow] Goodbye! Good luck with your studies![/bold yellow]")
                 break
 
 if __name__ == "__main__":
